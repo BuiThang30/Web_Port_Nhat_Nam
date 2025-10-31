@@ -1,0 +1,1020 @@
+@font-face {
+  font-family: 'friza';
+  src: url('font/Friza.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: local('Montserrat Regular'),
+       url('font/montserrat-webfont/Montserrat-Regular.woff') format('woff');
+}
+
+/* --- Toàn trang --- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: #FAFAF7;
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 80px;
+}
+
+/* --- Navbar --- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  border-bottom: 1px solid var(--Primary-3, #5D6FAB);
+  background: #EBEBEBCC;
+  backdrop-filter: blur(20px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+
+.logo {
+  color: var(--Primary-1, #042081);
+  font-family: friza;
+  font-size: 36px;
+  letter-spacing: -1.44px;
+}
+
+/* --- Menu --- */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 35px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #00239E;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.nav-links li a.active,
+.nav-links li a:hover {
+  background-color: #00239E;
+  color: #FFE731;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.section-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 80%;
+  margin: auto;
+}
+
+/* --- Card chung --- */
+.info-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  border-radius: 16px;
+  background: var(--Primary-1, #042081);
+  backdrop-filter: blur(8px);
+  background-image: url(image/about.png);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  color: #fff;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+/* pattern chấm bi nền */
+.info-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* --- Text box --- */
+.card-text {
+  position: relative;
+  z-index: 1;
+  width: 60%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.card-text h2 {
+  color: var(--Primary-2, #EBEBEB);
+  font-family: Friza;
+  font-size: 44px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 46px;
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.card-text p {
+  color: var(--Gray-50, #F9FAFB);
+  text-align: justify;
+  font-family: Montserrat;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 36px; /* 180% */
+}
+
+/* --- Ảnh bên phải --- */
+.card-image {
+  max-width: 45%;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+/* --- Khung tổng 2 cột --- */
+.container-section {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  align-items: stretch;
+  justify-content: space-between;
+  margin: 15px auto;
+}
+
+/* --- Cột trái: card nền xanh --- */
+.container-card {
+  background: var(--Primary-1, #042081);
+  position: relative;
+  padding: 36px 40px;
+  border-radius: 16px;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  background-image: url(image/about-bg-2.png);
+  background-repeat: no-repeat;
+  background-size: 120% auto;
+  overflow: hidden;
+  width: 64%;
+}
+
+
+/* pattern chấm bi */
+.container-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+  transform: rotate(-8deg) scale(1.3);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* --- Tiêu đề --- */
+.container-card h2 {
+  color: var(--Primary-2, #EBEBEB);
+  font-family: Friza;
+  font-size: 44px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 46px;
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+/* --- Đoạn văn --- */
+.container-card p {
+  color: var(--Gray-50, #F9FAFB);
+  text-align: justify;
+  /* Body lg/med */
+  font-family: Montserrat;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 36px; /* 180% */
+}
+
+/* --- Nút Explore --- */
+.explore-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid #FFE731;
+  color: #FFE731;
+  font-family: Montserrat;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 38px;
+  text-decoration: none;
+  transition: 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.explore-btn:hover {
+  background-color: #FFD700;
+  color: #042081;
+}
+
+/* --- Cột phải: ảnh --- */
+.container-image {
+  border-radius: 16px;
+  overflow: hidden;
+  width: 32%;
+}
+
+.container-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.wro-section {
+  border-radius: 16px;
+  background-color: var(--Primary-1, #042081);
+  background-image: url("image/background-5.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  backdrop-filter: blur(8px);
+  padding: 40px;
+  margin: 30px auto;
+  color: var(--Gray-50, #F9FAFB);
+  width: 90%;
+  overflow: hidden;
+  position: relative;
+}
+
+.wro-container {
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.wro-title {
+  color: var(--Primary-2, #EBEBEB);
+  font-family: "Friza", sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 46px;
+  margin-bottom: 20px;
+}
+
+.wro-desc {
+  color: var(--Gray-50, #F9FAFB);
+  text-align: justify;
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 36px;
+  margin-bottom: 20px;
+}
+
+.wro-desc a:hover{
+  color: #001a66;
+}
+
+/* Slider */
+.wro-slider {
+  overflow: hidden;
+  margin-top: 30px;
+  position: relative;
+  width: 100%;
+}
+
+.wro-slide-track {
+  display: flex;
+  transition: transform 0.8s ease-in-out;
+  width: max-content;
+  will-change: transform;
+}
+
+.wro-slide {
+  flex: 0 0 auto;
+  padding: 10px;
+  max-width: 40%;
+}
+
+.wro-slide img {
+  width: 100%;
+  height: 40vh;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.wro-shape-box {
+  margin-top: 40px;
+  overflow: hidden;
+}
+
+.wro-shape-video {
+  float: left;
+  width: 15%;
+  height: auto;
+  margin-right: 30px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  shape-outside: inset(0 round 16px);
+  object-fit: cover;
+}
+
+.project-gallery {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.project-gallery img {
+  width: 18%;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  object-fit: cover;
+}
+
+.line{
+  width: 95%;
+  height: 2px;
+  background: #5D6FAB;
+  margin: 50px auto;
+}
+
+.wro-top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.wro-text {
+  flex: 1.2;
+}
+
+.wro-top-images {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.wro-top-images img {
+  height: 50vh;
+  width: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gallery */
+.wro-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gallery-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* Hàng 2 */
+.row-2 img {
+  height: 40vh;
+  width: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hàng 3 */
+.row-3 img {
+  height: 43vh;
+  width: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-row img,
+.wro-top-images img {
+  transition: none;
+}
+
+/* --- Groove --- */
+.three-gallery {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gallery-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.gallery-row img {
+  width: auto;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+  transition: none;
+  box-shadow: none;
+}
+
+.row-1-2 img {
+  height: 39vh;
+}
+
+.row-2-2 img {
+  height: 32vh;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* ≥1200px */
+@media (max-width: 1400px) {
+  .navbar {
+    padding: 12px 24px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .nav-links li a{
+    font-size: 16px;
+  }
+
+  .container-section {
+    gap: 20px;
+  }
+
+  .container-card {
+    padding: 30px;
+    width: 62%;
+  }
+
+  .container-image {
+    width: 34%;
+  }
+
+  .card-text h2,
+  .container-card h2 {
+    font-size: 38px;
+    line-height: 42px;
+  }
+
+  .card-text p,
+  .container-card p {
+    font-size: 18px;
+    line-height: 32px;
+  }
+
+  .explore-btn {
+    font-size: 22px;
+  }
+
+  .wro-section {
+    padding: 32px;
+    width: 92%;
+  }
+
+  .wro-title {
+    font-size: 32px;
+    line-height: 42px;
+  }
+
+  .wro-desc {
+    font-size: 18px;
+    line-height: 32px;
+  }
+
+  .wro-slide {
+    max-width: 45%;
+  }
+
+  .wro-slide img {
+    height: 35vh;
+  }
+
+  .project-gallery img {
+    width: 22%;
+  }
+
+  .wro-top-row {
+    gap: 20px;
+  }
+
+  .wro-top-images img {
+    height: 45vh;
+  }
+
+  .gallery-row {
+    gap: 14px;
+  }
+
+  .row-2 img {
+    height: 36vh;
+  }
+
+  .row-3 img {
+    height: 38vh;
+  }
+
+  .row-1-2 img {
+    height: 36vh;
+  }
+
+  .row-2-2 img {
+    height: 30vh;
+  }
+}
+
+/* ≤1024px */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 10px 20px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links li a{
+    font-size: 12px;
+  }
+  .info-card{
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card-text{
+    width: 90%;
+  }
+
+  .card-image{
+    max-width: 90%;
+  }
+
+  .container-section {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .container-card,
+  .container-image {
+    width: 90%;
+  }
+
+  .container-card {
+    padding: 28px;
+    text-align: center;
+  }
+
+  .container-card h2,
+  .container-card p {
+    text-align: center;
+  }
+
+  .card-text {
+    width: 100%;
+    align-items: center;
+  }
+
+  .card-text h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .card-text p {
+    font-size: 18px;
+    line-height: 30px;
+  }
+
+  .explore-btn {
+    font-size: 20px;
+    padding: 8px 14px;
+  }
+
+  .wro-section {
+    padding: 28px;
+    width: 90%;
+  }
+
+  .wro-title {
+    font-size: 30px;
+    line-height: 40px;
+    text-align: center;
+  }
+
+  .wro-desc {
+    font-size: 17px;
+    line-height: 30px;
+  }
+
+  .wro-slider {
+    margin-top: 20px;
+  }
+
+  .wro-slide {
+    max-width: 60%;
+    padding: 8px;
+  }
+
+  .wro-slide img {
+    height: 32vh;
+  }
+
+  .wro-shape-video {
+    width: 25%;
+    margin-right: 20px;
+  }
+
+  .project-gallery {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .project-gallery img {
+    width: 28%;
+  }
+
+  .wro-top-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .wro-text {
+    flex: none;
+    width: 90%;
+  }
+
+  .wro-top-images {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .wro-top-images img {
+    height: 35vh;
+    width: 45%;
+  }
+
+  .gallery-row {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .gallery-row img {
+    width: 45%;
+  }
+
+  .row-2 img {
+    height: 30vh;
+  }
+
+  .row-3 img {
+    height: 32vh;
+  }
+
+  .row-1-2 img {
+    height: 32vh;
+  }
+
+  .row-2-2 img {
+    height: 28vh;
+  }
+}
+
+/* ≤768px */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 30px;
+    color: #042081;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 70%;
+    background-color: #EBEBEB;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    padding: 16px 0;
+    transition: all 0.3s ease;
+    z-index: 99;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    text-align: center;
+    width: 100%;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 12px;
+    font-size: 18px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .container-card {
+    width: 95%;
+    padding: 24px;
+  }
+
+  .container-image {
+    width: 95%;
+    margin-top: 16px;
+  }
+
+  .card-text h2,
+  .container-card h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+
+  .card-text p,
+  .container-card p {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .explore-btn {
+    font-size: 18px;
+    padding: 6px 12px;
+  }
+
+  .wro-section {
+    padding: 24px;
+    width: 85%;
+  }
+
+  .wro-title {
+    font-size: 26px;
+    line-height: 34px;
+    text-align: center;
+  }
+
+  .wro-desc {
+    font-size: 16px;
+    line-height: 28px;
+    text-align: justify;
+  }
+
+  .wro-shape-video {
+    float: none;
+    display: block;
+    width: 80%;
+    margin: 0 auto 20px auto;
+  }
+
+  .wro-slider {
+    margin-top: 16px;
+  }
+
+  .wro-slide {
+    max-width: 80%;
+    padding: 6px;
+  }
+
+  .wro-slide img {
+    height: 30vh;
+  }
+
+  .project-gallery {
+    gap: 12px;
+  }
+
+  .project-gallery img {
+    width: 42%;
+  }
+
+  .wro-top-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .wro-top-images {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wro-top-images img {
+    width: 90%;
+    height: auto;
+  }
+
+  .gallery-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gallery-row img {
+    width: 90%;
+    height: auto;
+  }
+
+  .row-1-2 img,
+  .row-2-2 img,
+  .row-2 img,
+  .row-3 img {
+    height: auto;
+  }
+}
+
+/* ≤480px */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 16px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .menu-toggle {
+    font-size: 26px;
+  }
+
+  .container-section {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .container-card,
+  .container-image {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .container-card {
+    padding: 20px;
+  }
+
+  .card-text h2,
+  .container-card h2 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .card-text p,
+  .container-card p {
+    font-size: 15px;
+    line-height: 26px;
+  }
+
+  .explore-btn {
+    font-size: 16px;
+    padding: 6px 10px;
+  }
+
+  .wro-section {
+    padding: 20px;
+    width: 85%;
+    border-radius: 12px;
+  }
+
+  .wro-title {
+    font-size: 22px;
+    line-height: 30px;
+    text-align: center;
+  }
+
+  .wro-desc {
+    font-size: 15px;
+    line-height: 26px;
+  }
+
+  .wro-slide {
+    max-width: 90%;
+    padding: 5px;
+  }
+
+  .wro-slide img {
+    height: 25vh;
+    border-radius: 10px;
+  }
+
+  .wro-shape-video {
+    width: 100%;
+    margin: 0 auto 20px auto;
+  }
+
+  .project-gallery img {
+    width: 90%;
+  }
+
+  .line {
+    width: 90%;
+    margin: 30px auto;
+  }
+
+  .wro-top-row {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .wro-top-images {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wro-top-images img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .gallery-row {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .gallery-row img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .three-gallery {
+    gap: 14px;
+    margin-top: 16px;
+  }
+}
